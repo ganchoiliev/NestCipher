@@ -87,8 +87,14 @@ export async function POST(request: NextRequest) {
       },
       body: JSON.stringify({
         model,
+        // OPENAI_MODEL is gpt-6-luna (gpt-4o-mini leaves the API on 14 Jan
+        // 2027). Luna reasons by default; with reasoning on it refuses
+        // `temperature` and spends the output cap on thinking. Effort
+        // "none" keeps the plain, calibrated behaviour this prompt was
+        // tuned on. `max_tokens` is refused too.
+        reasoning_effort: "none",
         temperature: 0.3,
-        max_tokens: 2000,
+        max_completion_tokens: 2000,
         response_format: EMAIL_ANALYSIS_RESPONSE_FORMAT,
         messages: [
           { role: "system", content: SYSTEM_PROMPT },

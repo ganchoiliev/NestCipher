@@ -238,3 +238,15 @@ header-aware fix (SPF/DKIM) belongs to Email X-Ray in Phase 2, not Phase 0.
 - Public email sign-in requires custom SMTP; the provider's default mail is
   restricted to project-team addresses. Full sync, encrypted team key sharing
   and community publishing remain separate milestones. See RESEARCH_CLOUD.md.
+
+## 2026-12-21 — Email Analyzer moves from gpt-4o-mini to gpt-6-luna
+
+OpenAI removes gpt-4o-mini from the API on 14 January 2027 and names gpt-6-luna
+as its replacement. `OPENAI_MODEL` in Vercel is now `gpt-6-luna` for all
+environments. The request sends `reasoning_effort: "none"` (Luna reasons by
+default, and with reasoning on it refuses `temperature`) and
+`max_completion_tokens` in place of `max_tokens`. An older GPT-4 model name in
+`OPENAI_MODEL` would now be refused, because those models do not accept
+`reasoning_effort`. The structured output schema, the deterministic pre-pass and
+the server-side scoring are unchanged. The 9 October calibration was done on
+gpt-4o-mini and has not been repeated on the new model beyond a live check.
